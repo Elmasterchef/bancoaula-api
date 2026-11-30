@@ -1,0 +1,9 @@
+using BancoAula.Api.Dtos;
+
+namespace BancoAula.Api.Services.Interfaces;
+
+public interface ICartaoService
+{
+    Task<CartaoResponse> ObterPorIdAsync(int id);
+    Task<CartaoResponse> EmitirAsync(EmitirCartaoRequest request);
+}

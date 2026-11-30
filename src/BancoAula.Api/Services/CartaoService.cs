@@ -1,0 +1,85 @@
+using BancoAula.Api.Dtos;
+using BancoAula.Api.Exceptions;
+using BancoAula.Api.Models.Entities;
+using BancoAula.Api.Models.Enums;
+using BancoAula.Api.Repositories.Interfaces;
+using BancoAula.Api.Services.Interfaces;
+
+namespace BancoAula.Api.Services;
+
+public class CartaoService : ICartaoService
+{
+    public const decimal LimiteMinimo = 500m;
+    public const decimal LimiteMaximo = 20_000m;
+
+    private readonly ICartaoRepository _cartaoRepository;
+    private readonly IContaRepository _contaRepository;
+
+    public CartaoService(ICartaoRepository cartaoRepository, IContaRepository contaRepository)
+    {
+        _cartaoRepository = cartaoRepository;
+        _contaRepository = contaRepository;
+    }
+
+    public async Task<CartaoResponse> ObterPorIdAsync(int id)
+    {
+        var cartao = await BuscarCartaoAsync(id);
+        return CartaoResponse.De(cartao);
+    }
+
+    public async Task<CartaoResponse> EmitirAsync(EmitirCartaoRequest request)
+    {
+        if (request.Limite < LimiteMinimo || request.Limite > LimiteMaximo)
+            throw new ValidacaoException($"O limite deve estar entre R$ {LimiteMinimo:N2} e R$ {LimiteMaximo:N2}.");
+
+        if (decimal.Round(request.Limite, 2) != request.Limite)
+            throw new ValidacaoException("O limite deve ter no máximo 2 casas decimais.");
+
+        var conta = await _contaRepository.ObterPorIdAsync(request.ContaId)
+            ?? throw new NaoEncontradoException($"Conta {request.ContaId} não encontrada.");
+
+        if (conta.Tipo != TipoConta.Corrente)
+            throw new RegraNegocioException("Cartão de crédito só pode ser emitido para conta corrente.");
+
+        if (!conta.Ativa)
+            throw new RegraNegocioException("A conta informada está inativa.");
+
+        if (await _cartaoRepository.ContaPossuiCartaoAtivoAsync(conta.Id))
+            throw new RegraNegocioException("Essa conta já possui um cartão ativo.");
+
+        var cartao = new Cartao
+        {
+            ContaId = conta.Id,
+            Numero = await GerarNumeroUnicoAsync(),
+            NomeImpresso = request.NomeImpresso.Trim().ToUpperInvariant(),
+            Limite = request.Limite,
+            LimiteDisponivel = request.Limite,
+            Status = StatusCartao.Ativo,
+            DataEmissao = DateTime.Now
+        };
+
+        _cartaoRepository.Adicionar(cartao);
+        await _cartaoRepository.SalvarAsync();
+
+        return CartaoResponse.De(cartao);
+    }
+
+    private async Task<string> GerarNumeroUnicoAsync()
+    {
+        string numero;
+        do
+        {
+            // número fictício de 16 dígitos; repete caso já exista outro cartão com ele
+            numero = "5" + string.Concat(Enumerable.Range(0, 15).Select(_ => Random.Shared.Next(0, 10)));
+        }
+        while (await _cartaoRepository.NumeroExisteAsync(numero));
+
+        return numero;
+    }
+
+    private async Task<Cartao> BuscarCartaoAsync(int id)
+    {
+        return await _cartaoRepository.ObterPorIdAsync(id)
+            ?? throw new NaoEncontradoException($"Cartão {id} não encontrado.");
+    }
+}

@@ -1,0 +1,42 @@
+using BancoAula.Api.Data;
+using BancoAula.Api.Models.Entities;
+using BancoAula.Api.Models.Enums;
+using BancoAula.Api.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace BancoAula.Api.Repositories;
+
+public class CartaoRepository : ICartaoRepository
+{
+    private readonly BancoContext _context;
+
+    public CartaoRepository(BancoContext context)
+    {
+        _context = context;
+    }
+
+    public Task<Cartao?> ObterPorIdAsync(int id)
+    {
+        return _context.Cartoes.FirstOrDefaultAsync(c => c.Id == id);
+    }
+
+    public Task<bool> NumeroExisteAsync(string numero)
+    {
+        return _context.Cartoes.AnyAsync(c => c.Numero == numero);
+    }
+
+    public Task<bool> ContaPossuiCartaoAtivoAsync(int contaId)
+    {
+        return _context.Cartoes.AnyAsync(c => c.ContaId == contaId && c.Status == StatusCartao.Ativo);
+    }
+
+    public void Adicionar(Cartao cartao)
+    {
+        _context.Cartoes.Add(cartao);
+    }
+
+    public Task SalvarAsync()
+    {
+        return _context.SaveChangesAsync();
+    }
+}
