@@ -1,4 +1,5 @@
 using BancoAula.Api.Dtos;
+using BancoAula.Api.Models.Enums;
 using BancoAula.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,6 +15,15 @@ public class EmprestimosController : ControllerBase
     public EmprestimosController(IEmprestimoService emprestimoService)
     {
         _emprestimoService = emprestimoService;
+    }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(List<EmprestimoResponse>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<EmprestimoResponse>>> Listar(
+        [FromQuery] int? clienteId,
+        [FromQuery] StatusEmprestimo? status)
+    {
+        return Ok(await _emprestimoService.ListarAsync(clienteId, status));
     }
 
     [HttpGet("{id:int}")]

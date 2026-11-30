@@ -30,6 +30,12 @@ public class EmprestimoService : IEmprestimoService
         _clienteRepository = clienteRepository;
     }
 
+    public async Task<List<EmprestimoResponse>> ListarAsync(int? clienteId, StatusEmprestimo? status)
+    {
+        var emprestimos = await _emprestimoRepository.ListarAsync(clienteId, status);
+        return emprestimos.Select(e => new EmprestimoResponse(e)).ToList();
+    }
+
     public async Task<EmprestimoDetalheResponse> ObterPorIdAsync(int id)
     {
         var emprestimo = await BuscarEmprestimoAsync(id);
