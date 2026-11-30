@@ -1,7 +1,12 @@
 using System.Text.Json.Serialization;
+using BancoAula.Api.Data;
 using BancoAula.Api.Middlewares;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<BancoContext>(opcoes =>
+    opcoes.UseSqlServer(builder.Configuration.GetConnectionString("Padrao")));
 
 // enums aparecem como texto no JSON (ex.: "Corrente" em vez de 0)
 builder.Services.AddControllers()
