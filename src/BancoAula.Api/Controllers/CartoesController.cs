@@ -64,4 +64,22 @@ public class CartoesController : ControllerBase
     {
         return Ok(await _cartaoService.PagarFaturaAsync(id, request));
     }
+
+    [HttpPatch("{id:int}/bloquear")]
+    [ProducesResponseType(typeof(CartaoResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<CartaoResponse>> Bloquear(int id)
+    {
+        return Ok(await _cartaoService.BloquearAsync(id));
+    }
+
+    [HttpPatch("{id:int}/desbloquear")]
+    [ProducesResponseType(typeof(CartaoResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<CartaoResponse>> Desbloquear(int id)
+    {
+        return Ok(await _cartaoService.DesbloquearAsync(id));
+    }
 }
