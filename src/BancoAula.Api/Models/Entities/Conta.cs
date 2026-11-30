@@ -18,6 +18,7 @@ public class Conta
     public Cliente Cliente { get; set; } = null!;
     public Agencia Agencia { get; set; } = null!;
     public List<Transacao> Transacoes { get; set; } = new();
+    public List<Emprestimo> Emprestimos { get; set; } = new();
 
     // Creditar e Debitar só movimentam o saldo e registram a transação.
     // As validações (conta ativa, saldo suficiente, valor > 0) ficam nos Services.
