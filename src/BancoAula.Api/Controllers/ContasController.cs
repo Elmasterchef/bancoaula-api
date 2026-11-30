@@ -46,4 +46,13 @@ public class ContasController : ControllerBase
         var conta = await _contaService.AbrirAsync(request);
         return CreatedAtAction(nameof(BuscarPorId), new { id = conta.Id }, conta);
     }
+
+    [HttpPatch("{id:int}/encerrar")]
+    [ProducesResponseType(typeof(ContaResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<ContaResponse>> Encerrar(int id)
+    {
+        return Ok(await _contaService.EncerrarAsync(id));
+    }
 }

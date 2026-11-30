@@ -65,4 +65,21 @@ public class ContaService : IContaService
 
         return await ObterPorIdAsync(conta.Id);
     }
+
+    public async Task<ContaResponse> EncerrarAsync(int id)
+    {
+        var conta = await _contaRepository.ObterPorIdAsync(id)
+            ?? throw new NaoEncontradoException($"Conta {id} não encontrada.");
+
+        if (!conta.Ativa)
+            throw new RegraNegocioException("A conta já está encerrada.");
+
+        if (conta.Saldo != 0)
+            throw new RegraNegocioException("Só é possível encerrar uma conta com saldo zero.");
+
+        conta.Ativa = false;
+        await _contaRepository.SalvarAsync();
+
+        return ContaResponse.De(conta);
+    }
 }
