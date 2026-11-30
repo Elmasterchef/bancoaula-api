@@ -85,19 +85,25 @@ cd bancoaula-api/src/BancoAula.Api
 >
 > Usando Docker: `Server=localhost,1433;Database=BancoAula;User Id=sa;Password=SUA_SENHA;TrustServerCertificate=True;`
 
-4. Crie o banco de dados aplicando as migrations (já cria as tabelas e a carga inicial de dados):
+4. Restaure os pacotes e compile o projeto (sem isso o `dotnet ef` não consegue ler o projeto num clone novo):
+
+```bash
+dotnet build
+```
+
+5. Crie o banco de dados aplicando as migrations (já cria as tabelas e a carga inicial de dados):
 
 ```bash
 dotnet ef database update
 ```
 
-5. Execute a API:
+6. Execute a API:
 
 ```bash
 dotnet run
 ```
 
-6. Abra o Swagger no navegador: **http://localhost:5000/swagger**
+7. Abra o Swagger no navegador: **http://localhost:5000/swagger**
 
 ### Alternativa: criar o banco pelo script SQL
 
