@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using BancoAula.Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,9 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+
+// primeiro do pipeline para capturar erros de tudo que vem depois
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseSwagger();
 app.UseSwaggerUI();
