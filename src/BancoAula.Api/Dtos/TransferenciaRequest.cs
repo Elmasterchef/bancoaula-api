@@ -10,6 +10,6 @@ public class TransferenciaRequest
     [Range(1, int.MaxValue, ErrorMessage = "Informe a conta de destino.")]
     public int ContaDestinoId { get; set; }
 
-    [Range(0.01, double.MaxValue, ErrorMessage = "O valor deve ser maior que zero.")]
+    [Range(0.01, 1000000, ErrorMessage = "O valor deve ser maior que zero e no máximo R$ 1.000.000,00.")]
     public decimal Valor { get; set; }
 }

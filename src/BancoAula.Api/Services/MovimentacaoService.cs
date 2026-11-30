@@ -108,7 +108,6 @@ public class MovimentacaoService : IMovimentacaoService
 
     private static void ValidarValor(decimal valor)
     {
-        if (valor <= 0)
-            throw new ValidacaoException("O valor deve ser maior que zero.");
+        ValidacaoValor.ValidarValorMonetario(valor);
     }
 }
