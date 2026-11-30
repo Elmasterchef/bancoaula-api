@@ -1,0 +1,38 @@
+using BancoAula.Api.Dtos;
+using BancoAula.Api.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace BancoAula.Api.Controllers;
+
+[ApiController]
+[Route("api/emprestimos")]
+[Produces("application/json")]
+public class EmprestimosController : ControllerBase
+{
+    private readonly IEmprestimoService _emprestimoService;
+
+    public EmprestimosController(IEmprestimoService emprestimoService)
+    {
+        _emprestimoService = emprestimoService;
+    }
+
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(EmprestimoDetalheResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<EmprestimoDetalheResponse>> BuscarPorId(int id)
+    {
+        return Ok(await _emprestimoService.ObterPorIdAsync(id));
+    }
+
+    // aprovado ou recusado, o empréstimo é gravado e retorna 201 (com MotivoRecusa quando recusado)
+    [HttpPost]
+    [ProducesResponseType(typeof(EmprestimoDetalheResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<EmprestimoDetalheResponse>> Solicitar(SolicitarEmprestimoRequest request)
+    {
+        var emprestimo = await _emprestimoService.SolicitarAsync(request);
+        return CreatedAtAction(nameof(BuscarPorId), new { id = emprestimo.Id }, emprestimo);
+    }
+}

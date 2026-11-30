@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 using BancoAula.Api.Data;
 using BancoAula.Api.Middlewares;
@@ -6,6 +7,9 @@ using BancoAula.Api.Repositories.Interfaces;
 using BancoAula.Api.Services;
 using BancoAula.Api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+
+// valores nas mensagens formatados no padrão brasileiro (1.234,56), em qualquer máquina
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("pt-BR");
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,12 +21,14 @@ builder.Services.AddScoped<IAgenciaRepository, AgenciaRepository>();
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IContaRepository, ContaRepository>();
 builder.Services.AddScoped<ITransacaoRepository, TransacaoRepository>();
+builder.Services.AddScoped<IEmprestimoRepository, EmprestimoRepository>();
 
 // Services
 builder.Services.AddScoped<IAgenciaService, AgenciaService>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
 builder.Services.AddScoped<IContaService, ContaService>();
 builder.Services.AddScoped<IMovimentacaoService, MovimentacaoService>();
+builder.Services.AddScoped<IEmprestimoService, EmprestimoService>();
 
 // enums aparecem como texto no JSON (ex.: "Corrente" em vez de 0)
 builder.Services.AddControllers()

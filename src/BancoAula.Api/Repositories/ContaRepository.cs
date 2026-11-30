@@ -54,6 +54,13 @@ public class ContaRepository : IContaRepository
         return _context.Contas.AnyAsync(c => c.Numero == numero);
     }
 
+    public Task<decimal> SomarSaldoContasAtivasAsync(int clienteId)
+    {
+        return _context.Contas
+            .Where(c => c.ClienteId == clienteId && c.Ativa)
+            .SumAsync(c => c.Saldo);
+    }
+
     public void Adicionar(Conta conta)
     {
         _context.Contas.Add(conta);

@@ -9,6 +9,7 @@ public interface IContaRepository
     Task<Conta?> ObterPorIdAsync(int id);
     Task<Conta?> ObterComClienteEAgenciaAsync(int id);
     Task<bool> NumeroExisteAsync(string numero);
+    Task<decimal> SomarSaldoContasAtivasAsync(int clienteId);
     void Adicionar(Conta conta);
     Task SalvarAsync();
 }
