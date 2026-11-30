@@ -117,6 +117,52 @@ public class CartaoService : ICartaoService
         };
     }
 
+    public async Task<PagamentoFaturaResponse> PagarFaturaAsync(int cartaoId, PagarFaturaRequest request)
+    {
+        ValidarMesAno(request.Mes, request.Ano);
+
+        var cartao = await _cartaoRepository.ObterComContaAsync(cartaoId)
+            ?? throw new NaoEncontradoException($"Cartão {cartaoId} não encontrado.");
+
+        var comprasEmAberto = (await _cartaoRepository.ListarComprasDoMesAsync(cartao.Id, request.Mes, request.Ano))
+            .Where(c => !c.Paga)
+            .ToList();
+
+        var total = comprasEmAberto.Sum(c => c.Valor);
+        if (total == 0)
+            throw new RegraNegocioException("Essa fatura não tem valor em aberto.");
+
+        var conta = cartao.Conta;
+        if (!conta.Ativa)
+            throw new RegraNegocioException("A conta vinculada ao cartão está inativa.");
+
+        if (conta.Saldo < total)
+            throw new SaldoInsuficienteException();
+
+        conta.Debitar(total, TipoTransacao.PagamentoFatura,
+            $"Pagamento da fatura {request.Mes:00}/{request.Ano} do cartão final {cartao.Numero[^4..]}");
+
+        foreach (var compra in comprasEmAberto)
+            compra.Paga = true;
+
+        // o valor pago volta para o limite disponível
+        cartao.LimiteDisponivel += total;
+
+        // débito, transação, compras e limite gravados num único SaveChanges (atômico)
+        await _cartaoRepository.SalvarAsync();
+
+        return new PagamentoFaturaResponse
+        {
+            CartaoId = cartao.Id,
+            Mes = request.Mes,
+            Ano = request.Ano,
+            ValorPago = total,
+            ComprasPagas = comprasEmAberto.Count,
+            LimiteDisponivel = cartao.LimiteDisponivel,
+            SaldoConta = conta.Saldo
+        };
+    }
+
     private static void ValidarMesAno(int mes, int ano)
     {
         if (mes < 1 || mes > 12)

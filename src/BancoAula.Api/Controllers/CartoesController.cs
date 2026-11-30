@@ -54,4 +54,14 @@ public class CartoesController : ControllerBase
     {
         return Ok(await _cartaoService.ObterFaturaAsync(id, mes, ano));
     }
+
+    [HttpPost("{id:int}/faturas/pagamento")]
+    [ProducesResponseType(typeof(PagamentoFaturaResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<PagamentoFaturaResponse>> PagarFatura(int id, PagarFaturaRequest request)
+    {
+        return Ok(await _cartaoService.PagarFaturaAsync(id, request));
+    }
 }

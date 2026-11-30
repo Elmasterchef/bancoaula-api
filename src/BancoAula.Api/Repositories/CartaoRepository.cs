@@ -20,6 +20,13 @@ public class CartaoRepository : ICartaoRepository
         return _context.Cartoes.FirstOrDefaultAsync(c => c.Id == id);
     }
 
+    public Task<Cartao?> ObterComContaAsync(int id)
+    {
+        return _context.Cartoes
+            .Include(c => c.Conta)
+            .FirstOrDefaultAsync(c => c.Id == id);
+    }
+
     public Task<bool> NumeroExisteAsync(string numero)
     {
         return _context.Cartoes.AnyAsync(c => c.Numero == numero);
