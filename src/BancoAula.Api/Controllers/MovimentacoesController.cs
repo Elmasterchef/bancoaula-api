@@ -1,4 +1,5 @@
 using BancoAula.Api.Dtos;
+using BancoAula.Api.Models.Enums;
 using BancoAula.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -47,5 +48,18 @@ public class MovimentacoesController : ControllerBase
     {
         var resultado = await _movimentacaoService.TransferirAsync(request);
         return Created($"/api/contas/{resultado.ContaOrigemId}/extrato", resultado);
+    }
+
+    [HttpGet("api/contas/{id:int}/extrato")]
+    [ProducesResponseType(typeof(ExtratoResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ExtratoResponse>> Extrato(
+        int id,
+        [FromQuery] DateTime? de,
+        [FromQuery] DateTime? ate,
+        [FromQuery] TipoTransacao? tipo)
+    {
+        return Ok(await _movimentacaoService.ObterExtratoAsync(id, de, ate, tipo));
     }
 }

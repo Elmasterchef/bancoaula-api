@@ -16,6 +16,7 @@ builder.Services.AddDbContext<BancoContext>(opcoes =>
 builder.Services.AddScoped<IAgenciaRepository, AgenciaRepository>();
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IContaRepository, ContaRepository>();
+builder.Services.AddScoped<ITransacaoRepository, TransacaoRepository>();
 
 // Services
 builder.Services.AddScoped<IAgenciaService, AgenciaService>();
