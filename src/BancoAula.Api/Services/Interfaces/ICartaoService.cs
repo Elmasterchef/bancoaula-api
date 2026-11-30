@@ -9,4 +9,6 @@ public interface ICartaoService
     Task<RegistroCompraResponse> RegistrarCompraAsync(int cartaoId, CompraRequest request);
     Task<FaturaResponse> ObterFaturaAsync(int cartaoId, int mes, int ano);
     Task<PagamentoFaturaResponse> PagarFaturaAsync(int cartaoId, PagarFaturaRequest request);
+    Task<CartaoResponse> BloquearAsync(int cartaoId);
+    Task<CartaoResponse> DesbloquearAsync(int cartaoId);
 }
