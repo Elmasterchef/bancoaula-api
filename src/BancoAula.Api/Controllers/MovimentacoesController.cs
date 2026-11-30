@@ -37,4 +37,15 @@ public class MovimentacoesController : ControllerBase
         var resultado = await _movimentacaoService.SacarAsync(id, request.Valor);
         return Created($"/api/contas/{id}/extrato", resultado);
     }
+
+    [HttpPost("api/transferencias")]
+    [ProducesResponseType(typeof(TransferenciaResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<TransferenciaResponse>> Transferir(TransferenciaRequest request)
+    {
+        var resultado = await _movimentacaoService.TransferirAsync(request);
+        return Created($"/api/contas/{resultado.ContaOrigemId}/extrato", resultado);
+    }
 }

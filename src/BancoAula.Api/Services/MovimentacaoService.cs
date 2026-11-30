@@ -41,6 +41,39 @@ public class MovimentacaoService : IMovimentacaoService
         return OperacaoResponse.De(transacao, conta);
     }
 
+    public async Task<TransferenciaResponse> TransferirAsync(TransferenciaRequest request)
+    {
+        ValidarValor(request.Valor);
+
+        if (request.ContaOrigemId == request.ContaDestinoId)
+            throw new ValidacaoException("A conta de origem e a conta de destino devem ser diferentes.");
+
+        var origem = await BuscarContaAtivaAsync(request.ContaOrigemId);
+        var destino = await BuscarContaAtivaAsync(request.ContaDestinoId);
+
+        if (origem.Saldo < request.Valor)
+            throw new SaldoInsuficienteException();
+
+        var enviada = origem.Debitar(request.Valor, TipoTransacao.TransferenciaEnviada,
+            $"Transferência enviada para a conta {destino.Numero}");
+        destino.Creditar(request.Valor, TipoTransacao.TransferenciaRecebida,
+            $"Transferência recebida da conta {origem.Numero}");
+
+        // Um único SaveChanges grava as duas contas e as duas transações dentro da mesma
+        // transação do banco: se qualquer parte falhar, nada é gravado (operação atômica).
+        await _contaRepository.SalvarAsync();
+
+        return new TransferenciaResponse
+        {
+            ContaOrigemId = origem.Id,
+            ContaDestinoId = destino.Id,
+            Valor = request.Valor,
+            DataHora = enviada.DataHora,
+            SaldoOrigem = origem.Saldo,
+            SaldoDestino = destino.Saldo
+        };
+    }
+
     private async Task<Conta> BuscarContaAtivaAsync(int contaId)
     {
         var conta = await _contaRepository.ObterPorIdAsync(contaId)
