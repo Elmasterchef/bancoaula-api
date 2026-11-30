@@ -45,4 +45,13 @@ public class EmprestimosController : ControllerBase
         var emprestimo = await _emprestimoService.SolicitarAsync(request);
         return CreatedAtAction(nameof(BuscarPorId), new { id = emprestimo.Id }, emprestimo);
     }
+
+    [HttpPost("{id:int}/parcelas/{numero:int}/pagamento")]
+    [ProducesResponseType(typeof(PagamentoParcelaResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<PagamentoParcelaResponse>> PagarParcela(int id, int numero)
+    {
+        return Ok(await _emprestimoService.PagarParcelaAsync(id, numero));
+    }
 }
