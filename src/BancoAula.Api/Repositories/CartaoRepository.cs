@@ -30,6 +30,17 @@ public class CartaoRepository : ICartaoRepository
         return _context.Cartoes.AnyAsync(c => c.ContaId == contaId && c.Status == StatusCartao.Ativo);
     }
 
+    public Task<List<CompraCartao>> ListarComprasDoMesAsync(int cartaoId, int mes, int ano)
+    {
+        var inicio = new DateTime(ano, mes, 1);
+        var fim = inicio.AddMonths(1);
+
+        return _context.ComprasCartao
+            .Where(c => c.CartaoId == cartaoId && c.DataCompra >= inicio && c.DataCompra < fim)
+            .OrderBy(c => c.DataCompra)
+            .ToListAsync();
+    }
+
     public void Adicionar(Cartao cartao)
     {
         _context.Cartoes.Add(cartao);

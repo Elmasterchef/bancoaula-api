@@ -7,4 +7,5 @@ public interface ICartaoService
     Task<CartaoResponse> ObterPorIdAsync(int id);
     Task<CartaoResponse> EmitirAsync(EmitirCartaoRequest request);
     Task<RegistroCompraResponse> RegistrarCompraAsync(int cartaoId, CompraRequest request);
+    Task<FaturaResponse> ObterFaturaAsync(int cartaoId, int mes, int ano);
 }

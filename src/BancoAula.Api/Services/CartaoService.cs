@@ -96,6 +96,36 @@ public class CartaoService : ICartaoService
         };
     }
 
+    public async Task<FaturaResponse> ObterFaturaAsync(int cartaoId, int mes, int ano)
+    {
+        ValidarMesAno(mes, ano);
+        var cartao = await BuscarCartaoAsync(cartaoId);
+
+        var compras = await _cartaoRepository.ListarComprasDoMesAsync(cartao.Id, mes, ano);
+        var total = compras.Sum(c => c.Valor);
+        var totalPago = compras.Where(c => c.Paga).Sum(c => c.Valor);
+
+        return new FaturaResponse
+        {
+            CartaoId = cartao.Id,
+            Mes = mes,
+            Ano = ano,
+            Total = total,
+            TotalPago = totalPago,
+            TotalEmAberto = total - totalPago,
+            Compras = compras.Select(CompraResponse.De).ToList()
+        };
+    }
+
+    private static void ValidarMesAno(int mes, int ano)
+    {
+        if (mes < 1 || mes > 12)
+            throw new ValidacaoException("Informe um mês entre 1 e 12.");
+
+        if (ano < 2000 || ano > 2100)
+            throw new ValidacaoException("Informe um ano válido.");
+    }
+
     private async Task<string> GerarNumeroUnicoAsync()
     {
         string numero;

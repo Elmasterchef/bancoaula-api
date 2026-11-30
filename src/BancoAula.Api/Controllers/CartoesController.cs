@@ -45,4 +45,13 @@ public class CartoesController : ControllerBase
         var resultado = await _cartaoService.RegistrarCompraAsync(id, request);
         return Created($"/api/cartoes/{id}/fatura", resultado);
     }
+
+    [HttpGet("{id:int}/fatura")]
+    [ProducesResponseType(typeof(FaturaResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<FaturaResponse>> Fatura(int id, [FromQuery] int mes, [FromQuery] int ano)
+    {
+        return Ok(await _cartaoService.ObterFaturaAsync(id, mes, ano));
+    }
 }
