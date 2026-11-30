@@ -1,5 +1,6 @@
 using BancoAula.Api.Exceptions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace BancoAula.Api.Middlewares;
 
@@ -23,6 +24,11 @@ public class ExceptionHandlingMiddleware
         catch (ApiException ex)
         {
             await EscreverErroAsync(context, ex.StatusCode, ex.Message);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            await EscreverErroAsync(context, StatusCodes.Status409Conflict,
+                "Os dados foram alterados por outra operação ao mesmo tempo. Tente novamente.");
         }
         catch (Exception ex)
         {

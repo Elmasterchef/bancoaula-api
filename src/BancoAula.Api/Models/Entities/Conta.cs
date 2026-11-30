@@ -12,6 +12,9 @@ public class Conta
     public decimal Saldo { get; set; }
     public bool Ativa { get; set; } = true;
 
+    // controle de concorrência: o SQL Server muda esse valor a cada UPDATE da linha
+    public byte[] RowVersion { get; set; } = Array.Empty<byte>();
+
     public Cliente Cliente { get; set; } = null!;
     public Agencia Agencia { get; set; } = null!;
     public List<Transacao> Transacoes { get; set; } = new();
