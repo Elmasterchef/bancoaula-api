@@ -36,6 +36,12 @@ public class EmprestimoRepository : IEmprestimoRepository
             .FirstOrDefaultAsync(e => e.Id == id);
     }
 
+    // empréstimo "em aberto" = aprovado e ainda não quitado
+    public Task<bool> ContaPossuiEmprestimoEmAbertoAsync(int contaId)
+    {
+        return _context.Emprestimos.AnyAsync(e => e.ContaId == contaId && e.Status == StatusEmprestimo.Aprovado);
+    }
+
     public void Adicionar(Emprestimo emprestimo)
     {
         _context.Emprestimos.Add(emprestimo);

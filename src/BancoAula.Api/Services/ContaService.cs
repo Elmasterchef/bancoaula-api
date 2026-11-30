@@ -12,15 +12,18 @@ public class ContaService : IContaService
     private readonly IContaRepository _contaRepository;
     private readonly IClienteRepository _clienteRepository;
     private readonly IAgenciaRepository _agenciaRepository;
+    private readonly IEmprestimoRepository _emprestimoRepository;
 
     public ContaService(
         IContaRepository contaRepository,
         IClienteRepository clienteRepository,
-        IAgenciaRepository agenciaRepository)
+        IAgenciaRepository agenciaRepository,
+        IEmprestimoRepository emprestimoRepository)
     {
         _contaRepository = contaRepository;
         _clienteRepository = clienteRepository;
         _agenciaRepository = agenciaRepository;
+        _emprestimoRepository = emprestimoRepository;
     }
 
     public async Task<List<ContaResponse>> ListarAsync(int? clienteId, int? agenciaId, TipoConta? tipo, bool? ativa)
@@ -76,6 +79,9 @@ public class ContaService : IContaService
 
         if (conta.Saldo != 0)
             throw new RegraNegocioException("Só é possível encerrar uma conta com saldo zero.");
+
+        if (await _emprestimoRepository.ContaPossuiEmprestimoEmAbertoAsync(id))
+            throw new RegraNegocioException("A conta possui empréstimo aprovado em aberto.");
 
         conta.Ativa = false;
         await _contaRepository.SalvarAsync();
