@@ -63,5 +63,7 @@ public class BancoContext : DbContext
                 .HasForeignKey(t => t.ContaId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
+
+        SeedData.Popular(modelBuilder);
     }
 }
