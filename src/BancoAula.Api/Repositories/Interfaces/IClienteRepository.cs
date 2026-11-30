@@ -9,6 +9,7 @@ public interface IClienteRepository
     Task<bool> ExisteAsync(int id);
     Task<bool> CpfExisteAsync(string cpf, int? ignorarClienteId = null);
     Task<bool> PossuiContasAsync(int id);
+    Task<bool> PossuiEmprestimosAsync(int id);
     void Adicionar(Cliente cliente);
     void Remover(Cliente cliente);
     Task SalvarAsync();

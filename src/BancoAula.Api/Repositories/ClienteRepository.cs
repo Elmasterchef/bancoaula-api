@@ -40,6 +40,11 @@ public class ClienteRepository : IClienteRepository
         return _context.Contas.AnyAsync(c => c.ClienteId == id);
     }
 
+    public Task<bool> PossuiEmprestimosAsync(int id)
+    {
+        return _context.Emprestimos.AnyAsync(e => e.ClienteId == id);
+    }
+
     public void Adicionar(Cliente cliente)
     {
         _context.Clientes.Add(cliente);

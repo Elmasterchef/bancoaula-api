@@ -13,6 +13,8 @@ public class BancoContext : DbContext
     public DbSet<Cliente> Clientes => Set<Cliente>();
     public DbSet<Conta> Contas => Set<Conta>();
     public DbSet<Transacao> Transacoes => Set<Transacao>();
+    public DbSet<Emprestimo> Emprestimos => Set<Emprestimo>();
+    public DbSet<Parcela> Parcelas => Set<Parcela>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -66,6 +68,33 @@ public class BancoContext : DbContext
                 .WithMany(c => c.Transacoes)
                 .HasForeignKey(t => t.ContaId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Emprestimo>(emprestimo =>
+        {
+            // a taxa não é valor monetário: 0,0200 precisa de 4 casas decimais
+            emprestimo.Property(e => e.TaxaJurosMensal).HasPrecision(5, 4);
+            emprestimo.Property(e => e.MotivoRecusa).HasMaxLength(300);
+
+            emprestimo.HasOne(e => e.Cliente)
+                .WithMany(c => c.Emprestimos)
+                .HasForeignKey(e => e.ClienteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            emprestimo.HasOne(e => e.Conta)
+                .WithMany(c => c.Emprestimos)
+                .HasForeignKey(e => e.ContaId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Parcela>(parcela =>
+        {
+            parcela.HasIndex(p => new { p.EmprestimoId, p.Numero }).IsUnique();
+
+            parcela.HasOne(p => p.Emprestimo)
+                .WithMany(e => e.Parcelas)
+                .HasForeignKey(p => p.EmprestimoId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         SeedData.Popular(modelBuilder);

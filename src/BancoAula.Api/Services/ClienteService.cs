@@ -61,6 +61,9 @@ public class ClienteService : IClienteService
         if (await _clienteRepository.PossuiContasAsync(id))
             throw new ConflitoException("Não é possível remover o cliente porque ele possui contas vinculadas.");
 
+        if (await _clienteRepository.PossuiEmprestimosAsync(id))
+            throw new ConflitoException("Não é possível remover o cliente porque ele possui empréstimos.");
+
         _clienteRepository.Remover(cliente);
         await _clienteRepository.SalvarAsync();
     }
