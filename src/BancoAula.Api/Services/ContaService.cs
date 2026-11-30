@@ -13,17 +13,20 @@ public class ContaService : IContaService
     private readonly IClienteRepository _clienteRepository;
     private readonly IAgenciaRepository _agenciaRepository;
     private readonly IEmprestimoRepository _emprestimoRepository;
+    private readonly ICartaoRepository _cartaoRepository;
 
     public ContaService(
         IContaRepository contaRepository,
         IClienteRepository clienteRepository,
         IAgenciaRepository agenciaRepository,
-        IEmprestimoRepository emprestimoRepository)
+        IEmprestimoRepository emprestimoRepository,
+        ICartaoRepository cartaoRepository)
     {
         _contaRepository = contaRepository;
         _clienteRepository = clienteRepository;
         _agenciaRepository = agenciaRepository;
         _emprestimoRepository = emprestimoRepository;
+        _cartaoRepository = cartaoRepository;
     }
 
     public async Task<List<ContaResponse>> ListarAsync(int? clienteId, int? agenciaId, TipoConta? tipo, bool? ativa)
@@ -82,6 +85,9 @@ public class ContaService : IContaService
 
         if (await _emprestimoRepository.ContaPossuiEmprestimoEmAbertoAsync(id))
             throw new RegraNegocioException("A conta possui empréstimo aprovado em aberto.");
+
+        if (await _cartaoRepository.ContaPossuiCartaoAtivoAsync(id))
+            throw new RegraNegocioException("A conta possui cartão de crédito ativo vinculado.");
 
         conta.Ativa = false;
         await _contaRepository.SalvarAsync();
