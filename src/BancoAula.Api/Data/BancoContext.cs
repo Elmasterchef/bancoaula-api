@@ -43,6 +43,10 @@ public class BancoContext : DbContext
             conta.Property(c => c.Numero).HasMaxLength(20);
             conta.HasIndex(c => c.Numero).IsUnique();
 
+            // se duas operações alterarem a mesma conta ao mesmo tempo, a segunda falha
+            // com DbUpdateConcurrencyException em vez de sobrescrever o saldo
+            conta.Property(c => c.RowVersion).IsRowVersion();
+
             conta.HasOne(c => c.Cliente)
                 .WithMany(cl => cl.Contas)
                 .HasForeignKey(c => c.ClienteId)

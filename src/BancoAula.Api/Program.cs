@@ -16,11 +16,13 @@ builder.Services.AddDbContext<BancoContext>(opcoes =>
 builder.Services.AddScoped<IAgenciaRepository, AgenciaRepository>();
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IContaRepository, ContaRepository>();
+builder.Services.AddScoped<ITransacaoRepository, TransacaoRepository>();
 
 // Services
 builder.Services.AddScoped<IAgenciaService, AgenciaService>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
 builder.Services.AddScoped<IContaService, ContaService>();
+builder.Services.AddScoped<IMovimentacaoService, MovimentacaoService>();
 
 // enums aparecem como texto no JSON (ex.: "Corrente" em vez de 0)
 builder.Services.AddControllers()
