@@ -15,6 +15,8 @@ public class BancoContext : DbContext
     public DbSet<Transacao> Transacoes => Set<Transacao>();
     public DbSet<Emprestimo> Emprestimos => Set<Emprestimo>();
     public DbSet<Parcela> Parcelas => Set<Parcela>();
+    public DbSet<Cartao> Cartoes => Set<Cartao>();
+    public DbSet<CompraCartao> ComprasCartao => Set<CompraCartao>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -94,6 +96,29 @@ public class BancoContext : DbContext
             parcela.HasOne(p => p.Emprestimo)
                 .WithMany(e => e.Parcelas)
                 .HasForeignKey(p => p.EmprestimoId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Cartao>(cartao =>
+        {
+            cartao.Property(c => c.Numero).HasMaxLength(16).IsFixedLength();
+            cartao.HasIndex(c => c.Numero).IsUnique();
+            cartao.Property(c => c.NomeImpresso).HasMaxLength(60);
+            cartao.Property(c => c.RowVersion).IsRowVersion();
+
+            cartao.HasOne(c => c.Conta)
+                .WithMany(c => c.Cartoes)
+                .HasForeignKey(c => c.ContaId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<CompraCartao>(compra =>
+        {
+            compra.Property(c => c.Descricao).HasMaxLength(200);
+
+            compra.HasOne(c => c.Cartao)
+                .WithMany(c => c.Compras)
+                .HasForeignKey(c => c.CartaoId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
