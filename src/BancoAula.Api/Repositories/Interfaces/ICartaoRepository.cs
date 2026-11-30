@@ -8,5 +8,6 @@ public interface ICartaoRepository
     Task<bool> NumeroExisteAsync(string numero);
     Task<bool> ContaPossuiCartaoAtivoAsync(int contaId);
     void Adicionar(Cartao cartao);
+    void AdicionarCompra(CompraCartao compra);
     Task SalvarAsync();
 }

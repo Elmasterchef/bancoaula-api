@@ -64,6 +64,38 @@ public class CartaoService : ICartaoService
         return CartaoResponse.De(cartao);
     }
 
+    public async Task<RegistroCompraResponse> RegistrarCompraAsync(int cartaoId, CompraRequest request)
+    {
+        ValidacaoValor.ValidarValorMonetario(request.Valor);
+        var cartao = await BuscarCartaoAsync(cartaoId);
+
+        if (cartao.Status != StatusCartao.Ativo)
+            throw new RegraNegocioException("O cartão está bloqueado e não pode registrar compras.");
+
+        if (request.Valor > cartao.LimiteDisponivel)
+            throw new RegraNegocioException(
+                $"Limite insuficiente. Limite disponível: R$ {cartao.LimiteDisponivel:N2}.");
+
+        var compra = new CompraCartao
+        {
+            CartaoId = cartao.Id,
+            Descricao = request.Descricao.Trim(),
+            Valor = request.Valor,
+            DataCompra = DateTime.Now,
+            Paga = false
+        };
+
+        cartao.LimiteDisponivel -= request.Valor;
+        _cartaoRepository.AdicionarCompra(compra);
+        await _cartaoRepository.SalvarAsync();
+
+        return new RegistroCompraResponse
+        {
+            Compra = CompraResponse.De(compra),
+            LimiteDisponivel = cartao.LimiteDisponivel
+        };
+    }
+
     private async Task<string> GerarNumeroUnicoAsync()
     {
         string numero;

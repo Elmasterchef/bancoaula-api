@@ -34,4 +34,15 @@ public class CartoesController : ControllerBase
         var cartao = await _cartaoService.EmitirAsync(request);
         return CreatedAtAction(nameof(BuscarPorId), new { id = cartao.Id }, cartao);
     }
+
+    [HttpPost("{id:int}/compras")]
+    [ProducesResponseType(typeof(RegistroCompraResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<RegistroCompraResponse>> RegistrarCompra(int id, CompraRequest request)
+    {
+        var resultado = await _cartaoService.RegistrarCompraAsync(id, request);
+        return Created($"/api/cartoes/{id}/fatura", resultado);
+    }
 }

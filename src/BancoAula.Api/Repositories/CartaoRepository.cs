@@ -35,6 +35,11 @@ public class CartaoRepository : ICartaoRepository
         _context.Cartoes.Add(cartao);
     }
 
+    public void AdicionarCompra(CompraCartao compra)
+    {
+        _context.ComprasCartao.Add(compra);
+    }
+
     public Task SalvarAsync()
     {
         return _context.SaveChangesAsync();

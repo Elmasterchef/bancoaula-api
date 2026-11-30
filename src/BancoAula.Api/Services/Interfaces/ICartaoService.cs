@@ -6,4 +6,5 @@ public interface ICartaoService
 {
     Task<CartaoResponse> ObterPorIdAsync(int id);
     Task<CartaoResponse> EmitirAsync(EmitirCartaoRequest request);
+    Task<RegistroCompraResponse> RegistrarCompraAsync(int cartaoId, CompraRequest request);
 }
