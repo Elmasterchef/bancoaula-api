@@ -4,23 +4,24 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BancoAula.Api.Data;
 
-// Carga inicial para testes e demonstração. Os saldos batem com a soma das transações de cada conta.
+// Carga inicial para testes e demonstração.
+// Agências 1 e 2 e clientes 1 e 2 são os mesmos do BancoAula usado em aula; o resto foi acrescentado
+// para ter contas e transações para testar. Os saldos batem com a soma das transações de cada conta.
 public static class SeedData
 {
     public static void Popular(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Agencia>().HasData(
-            new Agencia { Id = 1, Nome = "Agência Centro", Cidade = "Florianópolis" },
-            new Agencia { Id = 2, Nome = "Agência Trindade", Cidade = "Florianópolis" },
-            new Agencia { Id = 3, Nome = "Agência América", Cidade = "Joinville" }
+            new Agencia { Id = 1, Nome = "Centro", Cidade = "Campo Grande" },
+            new Agencia { Id = 2, Nome = "Moreninhas", Cidade = "Campo Grande" }
         );
 
         modelBuilder.Entity<Cliente>().HasData(
-            new Cliente { Id = 1, Nome = "Ana Paula Souza", Cpf = "12345678901", Email = "ana.souza@email.com", Cidade = "Florianópolis" },
-            new Cliente { Id = 2, Nome = "Bruno Henrique Lima", Cpf = "23456789012", Email = "bruno.lima@email.com", Cidade = "São José" },
-            new Cliente { Id = 3, Nome = "Carla Mendes", Cpf = "34567890123", Email = "carla.mendes@email.com", Cidade = "Florianópolis" },
-            new Cliente { Id = 4, Nome = "Diego Rocha", Cpf = "45678901234", Email = "diego.rocha@email.com", Cidade = "Joinville" },
-            new Cliente { Id = 5, Nome = "Eduarda Alves", Cpf = "56789012345", Email = "eduarda.alves@email.com", Cidade = "Joinville" }
+            new Cliente { Id = 1, Nome = "João da Silva", Cpf = "11111111111", Cidade = "Campo Grande" },
+            new Cliente { Id = 2, Nome = "Maria Oliveira", Cpf = "22222222222", Cidade = "Campo Grande" },
+            new Cliente { Id = 3, Nome = "Carla Mendes", Cpf = "34567890123", Email = "carla.mendes@email.com", Cidade = "Campo Grande" },
+            new Cliente { Id = 4, Nome = "Diego Rocha", Cpf = "45678901234", Email = "diego.rocha@email.com", Cidade = "Campo Grande" },
+            new Cliente { Id = 5, Nome = "Eduarda Alves", Cpf = "56789012345", Email = "eduarda.alves@email.com", Cidade = "Campo Grande" }
         );
 
         modelBuilder.Entity<Conta>().HasData(
@@ -28,8 +29,8 @@ public static class SeedData
             new Conta { Id = 2, ClienteId = 1, AgenciaId = 1, Numero = "10001-2", Tipo = TipoConta.Poupanca, Saldo = 8000.00m, Ativa = true },
             new Conta { Id = 3, ClienteId = 2, AgenciaId = 2, Numero = "20001-1", Tipo = TipoConta.Corrente, Saldo = 1200.00m, Ativa = true },
             new Conta { Id = 4, ClienteId = 3, AgenciaId = 2, Numero = "20002-1", Tipo = TipoConta.Salario, Saldo = 3200.00m, Ativa = true },
-            new Conta { Id = 5, ClienteId = 4, AgenciaId = 3, Numero = "30001-1", Tipo = TipoConta.Corrente, Saldo = 450.00m, Ativa = true },
-            new Conta { Id = 6, ClienteId = 5, AgenciaId = 3, Numero = "30002-1", Tipo = TipoConta.Corrente, Saldo = 0.00m, Ativa = true }
+            new Conta { Id = 5, ClienteId = 4, AgenciaId = 1, Numero = "30001-1", Tipo = TipoConta.Corrente, Saldo = 450.00m, Ativa = true },
+            new Conta { Id = 6, ClienteId = 5, AgenciaId = 2, Numero = "30002-1", Tipo = TipoConta.Corrente, Saldo = 0.00m, Ativa = true }
         );
 
         modelBuilder.Entity<Transacao>().HasData(
