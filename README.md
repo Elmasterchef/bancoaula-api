@@ -123,16 +123,18 @@ dotnet ef migrations script -o ../../database/script.sql
 
 ## Dados Iniciais (Seed)
 
-As migrations já populam o banco com dados para teste:
+As migrations já populam o banco com dados para teste. As agências e os clientes 1 e 2 são os mesmos do BancoAula usado em aula; os demais foram acrescentados para ter contas e transações para testar.
 
-| Conta | Número  | Tipo     | Cliente             | Agência          | Saldo inicial |
-|-------|---------|----------|---------------------|------------------|---------------|
-| 1     | 10001-1 | Corrente | Ana Paula Souza     | Agência Centro   | R$ 2.500,00   |
-| 2     | 10001-2 | Poupanca | Ana Paula Souza     | Agência Centro   | R$ 8.000,00   |
-| 3     | 20001-1 | Corrente | Bruno Henrique Lima | Agência Trindade | R$ 1.200,00   |
-| 4     | 20002-1 | Salario  | Carla Mendes        | Agência Trindade | R$ 3.200,00   |
-| 5     | 30001-1 | Corrente | Diego Rocha         | Agência América  | R$ 450,00     |
-| 6     | 30002-1 | Corrente | Eduarda Alves       | Agência América  | R$ 0,00       |
+**Agências:** 1 - Centro (Campo Grande) e 2 - Moreninhas (Campo Grande)
+
+| Conta | Número  | Tipo     | Cliente        | Agência    | Saldo inicial |
+|-------|---------|----------|----------------|------------|---------------|
+| 1     | 10001-1 | Corrente | João da Silva  | Centro     | R$ 2.500,00   |
+| 2     | 10001-2 | Poupanca | João da Silva  | Centro     | R$ 8.000,00   |
+| 3     | 20001-1 | Corrente | Maria Oliveira | Moreninhas | R$ 1.200,00   |
+| 4     | 20002-1 | Salario  | Carla Mendes   | Moreninhas | R$ 3.200,00   |
+| 5     | 30001-1 | Corrente | Diego Rocha    | Centro     | R$ 450,00     |
+| 6     | 30002-1 | Corrente | Eduarda Alves  | Moreninhas | R$ 0,00       |
 
 Cada saldo bate com as transações cadastradas para a conta.
 
@@ -231,7 +233,7 @@ Cada saldo bate com as transações cadastradas para a conta.
 ```json
 {
   "contaId": 3,
-  "nomeImpresso": "Bruno H Lima",
+  "nomeImpresso": "Maria Oliveira",
   "limite": 3000.00
 }
 ```

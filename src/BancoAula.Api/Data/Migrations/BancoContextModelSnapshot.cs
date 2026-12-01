@@ -48,20 +48,14 @@ namespace BancoAula.Api.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Cidade = "Florianópolis",
-                            Nome = "Agência Centro"
+                            Cidade = "Campo Grande",
+                            Nome = "Centro"
                         },
                         new
                         {
                             Id = 2,
-                            Cidade = "Florianópolis",
-                            Nome = "Agência Trindade"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Cidade = "Joinville",
-                            Nome = "Agência América"
+                            Cidade = "Campo Grande",
+                            Nome = "Moreninhas"
                         });
                 });
 
@@ -157,23 +151,21 @@ namespace BancoAula.Api.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Cidade = "Florianópolis",
-                            Cpf = "12345678901",
-                            Email = "ana.souza@email.com",
-                            Nome = "Ana Paula Souza"
+                            Cidade = "Campo Grande",
+                            Cpf = "11111111111",
+                            Nome = "João da Silva"
                         },
                         new
                         {
                             Id = 2,
-                            Cidade = "São José",
-                            Cpf = "23456789012",
-                            Email = "bruno.lima@email.com",
-                            Nome = "Bruno Henrique Lima"
+                            Cidade = "Campo Grande",
+                            Cpf = "22222222222",
+                            Nome = "Maria Oliveira"
                         },
                         new
                         {
                             Id = 3,
-                            Cidade = "Florianópolis",
+                            Cidade = "Campo Grande",
                             Cpf = "34567890123",
                             Email = "carla.mendes@email.com",
                             Nome = "Carla Mendes"
@@ -181,7 +173,7 @@ namespace BancoAula.Api.Data.Migrations
                         new
                         {
                             Id = 4,
-                            Cidade = "Joinville",
+                            Cidade = "Campo Grande",
                             Cpf = "45678901234",
                             Email = "diego.rocha@email.com",
                             Nome = "Diego Rocha"
@@ -189,7 +181,7 @@ namespace BancoAula.Api.Data.Migrations
                         new
                         {
                             Id = 5,
-                            Cidade = "Joinville",
+                            Cidade = "Campo Grande",
                             Cpf = "56789012345",
                             Email = "eduarda.alves@email.com",
                             Nome = "Eduarda Alves"
@@ -325,7 +317,7 @@ namespace BancoAula.Api.Data.Migrations
                         new
                         {
                             Id = 5,
-                            AgenciaId = 3,
+                            AgenciaId = 1,
                             Ativa = true,
                             ClienteId = 4,
                             Numero = "30001-1",
@@ -336,7 +328,7 @@ namespace BancoAula.Api.Data.Migrations
                         new
                         {
                             Id = 6,
-                            AgenciaId = 3,
+                            AgenciaId = 2,
                             Ativa = true,
                             ClienteId = 5,
                             Numero = "30002-1",

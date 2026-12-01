@@ -204,3 +204,60 @@ VALUES (N'20261130104304_CartoesECompras', N'10.0.15');
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+UPDATE [Agencias] SET [Cidade] = N'Campo Grande', [Nome] = N'Centro'
+WHERE [Id] = 1;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Agencias] SET [Cidade] = N'Campo Grande', [Nome] = N'Moreninhas'
+WHERE [Id] = 2;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Clientes] SET [Cidade] = N'Campo Grande', [Cpf] = N'11111111111', [Email] = NULL, [Nome] = N'João da Silva'
+WHERE [Id] = 1;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Clientes] SET [Cidade] = N'Campo Grande', [Cpf] = N'22222222222', [Email] = NULL, [Nome] = N'Maria Oliveira'
+WHERE [Id] = 2;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Clientes] SET [Cidade] = N'Campo Grande'
+WHERE [Id] = 3;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Clientes] SET [Cidade] = N'Campo Grande'
+WHERE [Id] = 4;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Clientes] SET [Cidade] = N'Campo Grande'
+WHERE [Id] = 5;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Contas] SET [AgenciaId] = 1
+WHERE [Id] = 5;
+SELECT @@ROWCOUNT;
+
+
+UPDATE [Contas] SET [AgenciaId] = 2
+WHERE [Id] = 6;
+SELECT @@ROWCOUNT;
+
+
+DELETE FROM [Agencias]
+WHERE [Id] = 3;
+SELECT @@ROWCOUNT;
+
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20261201093905_AjustaSeedDadosDaAula', N'10.0.15');
+
+COMMIT;
+GO
+
